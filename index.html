@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050507" />
+  <meta name="description" content="Personal space of Yunus Emre — AI, software &amp; automation, games, cybersecurity, and embedded hardware." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ustayemre" />
+  <meta property="og:description" content="“The best way to predict the future is to invent it.” — Alan Kay" />
+  <title>ustayemre</title>
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css?v=4" />
+
+  <script src="./site-config.js" defer></script>
+  <script src="./particles.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <!-- Shared prismatic SVG gradient definitions for hover cross-fades & icons -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="prismaticGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#7dd3fc" />
+        <stop offset="50%" stop-color="#c4b5fd" />
+        <stop offset="100%" stop-color="#f5b8e0" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <main id="stage" class="stage" data-ui-state="booting">
+    <div class="ambient-glow" aria-hidden="true"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <canvas
+      id="particle-canvas"
+      class="particle-canvas"
+      aria-label="Interactive particle wordmark reading ustayemre"
+    ></canvas>
+
+    <!-- Minimal top HUD -->
+    <header class="hud-top">
+      <div class="hud-left">
+        <span class="hud-clock" id="hud-clock" aria-label="Istanbul local time">IST · --:--:--</span>
+      </div>
+
+      <div class="hud-right">
+        <div class="status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text" data-i18n="status">Available</span>
+        </div>
+
+        <button
+          type="button"
+          id="lang-toggle"
+          class="lang-toggle"
+          aria-label="Switch language between Turkish and English"
+        >
+          <span class="lang-option" data-lang-option="tr">TR</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-option" data-lang-option="en">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Centered hidden quote directly under the particle wordmark (reveals on hover) -->
+    <div class="hero-caption" tabindex="0">
+      <p class="hero-tagline" data-i18n="tagline">
+        “The best way to predict the future is to invent it.” — Alan Kay
+      </p>
+    </div>
+
+    <!-- Floating frosted-obsidian navigation dock -->
+    <nav id="glass-dock" class="glass-dock" aria-label="Primary navigation">
+      <div class="dock-panels">
+        <button type="button" class="dock-btn" data-panel="about">
+          <span class="dock-btn-label" data-i18n="nav.about">About</span>
+        </button>
+        <button type="button" class="dock-btn" data-panel="projects">
+          <span class="dock-btn-label" data-i18n="nav.projects">Projects</span>
+        </button>
+        <button type="button" class="dock-btn" data-panel="contact">
+          <span class="dock-btn-label" data-i18n="nav.contact">Contact</span>
+        </button>
+      </div>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <div id="dock-socials" class="dock-socials"></div>
+    </nav>
+
+    <!-- Centered frosted-glass modal backdrop & dialog -->
+    <div id="modal-backdrop" class="modal-backdrop" hidden aria-hidden="true">
+      <section
+        id="modal-panel"
+        class="glass-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        tabindex="-1"
+      >
+        <div class="modal-chrome">
+          <span id="modal-eyebrow" class="modal-eyebrow"></span>
+          <button
+            type="button"
+            id="modal-close"
+            class="modal-close"
+            aria-label="Close panel"
+          >
+            <span class="modal-close-esc" aria-hidden="true">ESC</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="modal-body" class="modal-body"></div>
+      </section>
+    </div>
+
+    <!-- Floating glass feedback toast -->
+    <div id="toast" class="glass-toast" role="status" aria-live="polite" aria-hidden="true"></div>
+  </main>
+</body>
+</html>
